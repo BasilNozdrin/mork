@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MØRK — Atelier · AW 2026</title>
+<meta name="description" content="MØRK — ателье одежды. Тбилиси · Москва. Осень / Зима 2026." />
+<meta name="theme-color" content="#0E0D0B" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@300..600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ───────────── LOADER ───────────── -->
+<div class="loader" id="loader">
+  <div class="loader__bar"><span class="loader__fill"></span></div>
+  <div class="loader__meta">
+    <span class="mono">MØRK / ATELIER</span>
+    <span class="mono loader__percent">000</span>
+  </div>
+  <div class="loader__mark"><span>M</span><span>Ø</span><span>R</span><span>K</span></div>
+</div>
+
+<!-- ───────────── CURSOR ───────────── -->
+<div class="cursor" id="cursor"><span class="cursor__label"></span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ───────────── GRAIN ───────────── -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ───────────── NAV ───────────── -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__brand" data-cursor="сайт">
+    <span class="brandmark">MØRK</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#manifesto" class="nav__link"><span class="mono">01</span> Манифест</a>
+    <a href="#collection" class="nav__link"><span class="mono">02</span> Коллекция</a>
+    <a href="#lookbook" class="nav__link"><span class="mono">03</span> Лукбук</a>
+    <a href="#process" class="nav__link"><span class="mono">04</span> Процесс</a>
+    <a href="#telegram" class="nav__link"><span class="mono">08</span> Telegram</a>
+  </nav>
+  <a href="#telegram" class="nav__cta" data-cursor="→">
+    <span>В Telegram</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+  </a>
+</header>
+
+<main id="top">
+
+<!-- ═══════════════════ 01 · HERO ═══════════════════ -->
+<section class="hero" id="hero">
+  <canvas class="hero__canvas" id="heroCanvas"></canvas>
+
+  <div class="hero__corner hero__corner--tl mono">
+    <span>N 55.45′ / E 37.36′</span><br>
+    <span>ATELIER MØRK</span>
+  </div>
+  <div class="hero__corner hero__corner--tr mono">
+    <span>ISSUE №04</span><br>
+    <span>AW / 2026</span>
+  </div>
+  <div class="hero__corner hero__corner--bl mono">
+    <span>— 47 ОБРАЗОВ —</span>
+  </div>
+  <div class="hero__corner hero__corner--br mono">
+    <span>SCROLL ↓</span>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__kicker mono reveal">
+      <span>[ ATELIER · ОСЕНЬ / ЗИМА 2026 ]</span>
+    </div>
+    <h1 class="hero__title display">
+      <span class="line"><span class="line__inner">к&nbsp;тишине</span></span>
+      <span class="line line--italic"><span class="line__inner"><em>через&nbsp;форму</em></span></span>
+    </h1>
+    <div class="hero__sub reveal">
+      <p>Одежда, которой не нужен голос. Ограниченный тираж, натуральные волокна, одно ателье. Новая глава — уже в Telegram.</p>
+    </div>
+    <div class="hero__actions reveal">
+      <a href="#telegram" class="btn btn--primary" data-cursor="→">
+        <span>Открыть коллекцию</span>
+        <span class="btn__icon">↗</span>
+      </a>
+      <a href="#manifesto" class="btn btn--ghost" data-cursor="читать">
+        <span>Манифест</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="marquee hero__marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>NEW DROP · РАЗДЕЛ I</span><span>·</span>
+      <span>47 ОБРАЗОВ</span><span>·</span>
+      <span>MADE IN TBILISI</span><span>·</span>
+      <span>AW / 2026</span><span>·</span>
+      <span>ТОЛЬКО НАТУРАЛЬНЫЕ ВОЛОКНА</span><span>·</span>
+      <span>PRE-ORDER В TELEGRAM</span><span>·</span>
+      <span>NEW DROP · РАЗДЕЛ I</span><span>·</span>
+      <span>47 ОБРАЗОВ</span><span>·</span>
+      <span>MADE IN TBILISI</span><span>·</span>
+      <span>AW / 2026</span><span>·</span>
+      <span>ТОЛЬКО НАТУРАЛЬНЫЕ ВОЛОКНА</span><span>·</span>
+      <span>PRE-ORDER В TELEGRAM</span><span>·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 02 · MANIFESTO ═══════════════════ -->
+<section class="manifesto" id="manifesto">
+  <div class="section-label mono"><span>[ 01 / МАНИФЕСТ ]</span><span>MØRK · CREDO</span></div>
+
+  <div class="manifesto__inner">
+    <p class="manifesto__text display" data-split>
+      Мы&nbsp;делаем одежду, которой не&nbsp;нужен голос. <em>Форма</em> вместо логотипа. <em>Время</em> вместо шума. Мы&nbsp;верим, что <em>тишина</em> — самая радикальная поза, которую может принять современный человек.
+    </p>
+
+    <div class="manifesto__signature">
+      <div class="sig-line"></div>
+      <div class="sig-text">
+        <span class="display italic">— Ателье MØRK,</span>
+        <span class="mono">Тбилиси · 2022 — н.в.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 03 · COLLECTION (horizontal pin) ═══════════════════ -->
+<section class="collection" id="collection">
+  <div class="section-label mono"><span>[ 02 / КОЛЛЕКЦИЯ ]</span><span>AW 2026 · РАЗДЕЛ I</span></div>
+
+  <div class="collection__intro">
+    <h2 class="display collection__h">Семь&nbsp;вещей<br><em>на&nbsp;сезон.</em></h2>
+    <p class="collection__lead">Фрагмент коллекции. Полный список — в&nbsp;канале Telegram, вместе с&nbsp;таблицами размеров и&nbsp;датами производства.</p>
+  </div>
+
+  <div class="hscroll" id="hscroll">
+    <div class="hscroll__track" id="hscrollTrack">
+
+      <article class="product" data-cursor="смотреть">
+        <div class="product__media">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=80&auto=format&fit=crop" alt="The Noir Coat" loading="lazy" />
+          <span class="product__tag mono">01 / ВЕРХНЯЯ</span>
+        </div>
+        <div class="product__meta">
+          <h3 class="product__name display">The Noir Coat</h3>
+          <div class="product__row mono">
+            <span>шерсть 92% · кашемир 8%</span>
+            <span class="product__price">89 000 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cursor="смотреть">
+        <div class="product__media">
+          <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=900&q=80&auto=format&fit=crop" alt="Silence Shirt" loading="lazy" />
+          <span class="product__tag mono">02 / РУБАШКИ</span>
+        </div>
+        <div class="product__meta">
+          <h3 class="product__name display">Silence Shirt</h3>
+          <div class="product__row mono">
+            <span>итальянский лён</span>
+            <span class="product__price">22 000 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product product--tall" data-cursor="смотреть">
+        <div class="product__media">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&q=80&auto=format&fit=crop" alt="Monk Trousers" loading="lazy" />
+          <span class="product__tag mono">03 / БРЮКИ</span>
+        </div>
+        <div class="product__meta">
+          <h3 class="product__name display">Monk Trousers</h3>
+          <div class="product__row mono">
+            <span>шерсть, широкий крой</span>
+            <span class="product__price">34 000 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cursor="смотреть">
+        <div class="product__media">
+          <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=900&q=80&auto=format&fit=crop" alt="Archive Scarf" loading="lazy" />
+          <span class="product__tag mono">04 / АКСЕССУАРЫ</span>
+        </div>
+        <div class="product__meta">
+          <h3 class="product__name display">Archive Scarf</h3>
+          <div class="product__row mono">
+            <span>шерсть, ручной ткацкий станок</span>
+            <span class="product__price">12 000 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cursor="смотреть">
+        <div class="product__media">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80&auto=format&fit=crop" alt="Bone Knit" loading="lazy" />
+          <span class="product__tag mono">05 / ТРИКОТАЖ</span>
+        </div>
+        <div class="product__meta">
+          <h3 class="product__name display">Bone Knit</h3>
+          <div class="product__row mono">
+            <span>альпака 70% · мериноc 30%</span>
+            <span class="product__price">27 000 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product product--tall" data-cursor="смотреть">
+        <div class="product__media">
+          <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=900&q=80&auto=format&fit=crop" alt="Ash Trench" loading="lazy" />
+          <span class="product__tag mono">06 / ВЕРХНЯЯ</span>
+        </div>
+        <div class="product__meta">
+          <h3 class="product__name display">Ash Trench</h3>
+          <div class="product__row mono">
+            <span>хлопок, вощение</span>
+            <span class="product__price">98 000 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cursor="смотреть">
+        <div class="product__media">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80&auto=format&fit=crop" alt="Linen Form Dress" loading="lazy" />
+          <span class="product__tag mono">07 / ПЛАТЬЯ</span>
+        </div>
+        <div class="product__meta">
+          <h3 class="product__name display">Linen Form</h3>
+          <div class="product__row mono">
+            <span>плотный лён, падающий силуэт</span>
+            <span class="product__price">41 000 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product product--final">
+        <div class="product__final">
+          <span class="mono">[ END ]</span>
+          <p class="display">Остальные<br>в&nbsp;Telegram.</p>
+          <a href="#telegram" class="btn btn--primary" data-cursor="→"><span>Перейти</span><span class="btn__icon">↗</span></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 04 · LOOKBOOK ═══════════════════ -->
+<section class="lookbook" id="lookbook">
+  <div class="section-label mono"><span>[ 03 / ЛУКБУК AW26 ]</span><span>SHOT IN TBILISI · OCT 2025</span></div>
+
+  <div class="lookbook__grid">
+    <figure class="lb lb--1" data-parallax="0.05">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80&auto=format&fit=crop" alt="look 01" loading="lazy" />
+      <figcaption class="mono"><span>01 / 06</span><span>THE NOIR COAT · SILENCE SHIRT</span></figcaption>
+    </figure>
+    <figure class="lb lb--2" data-parallax="0.12">
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=900&q=80&auto=format&fit=crop" alt="look 02" loading="lazy" />
+      <figcaption class="mono"><span>02 / 06</span><span>ASH TRENCH · MONK TROUSERS</span></figcaption>
+    </figure>
+    <figure class="lb lb--3" data-parallax="0.08">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=80&auto=format&fit=crop" alt="look 03" loading="lazy" />
+      <figcaption class="mono"><span>03 / 06</span><span>BONE KNIT · ARCHIVE SCARF</span></figcaption>
+    </figure>
+    <figure class="lb lb--4" data-parallax="0.15">
+      <img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?w=900&q=80&auto=format&fit=crop" alt="look 04" loading="lazy" />
+      <figcaption class="mono"><span>04 / 06</span><span>LINEN FORM</span></figcaption>
+    </figure>
+    <figure class="lb lb--5" data-parallax="0.06">
+      <img src="https://images.unsplash.com/photo-1581338834647-b0fb40704e21?w=900&q=80&auto=format&fit=crop" alt="look 05" loading="lazy" />
+      <figcaption class="mono"><span>05 / 06</span><span>STUDIO · FABRIC</span></figcaption>
+    </figure>
+    <figure class="lb lb--6" data-parallax="0.1">
+      <img src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=900&q=80&auto=format&fit=crop" alt="look 06" loading="lazy" />
+      <figcaption class="mono"><span>06 / 06</span><span>FULL LOOK · THE NOIR COAT</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══════════════════ 05 · PROCESS ═══════════════════ -->
+<section class="process" id="process">
+  <div class="section-label mono"><span>[ 04 / ПРОЦЕСС ]</span><span>ONE ATELIER · NINE HANDS</span></div>
+
+  <div class="process__inner">
+    <div class="process__media">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&q=80&auto=format&fit=crop" alt="atelier" loading="lazy" />
+      <span class="process__badge mono">[ ATELIER · TBILISI ]</span>
+    </div>
+    <div class="process__text">
+      <h2 class="display process__h">Каждая&nbsp;вещь<br>рождается <em>в&nbsp;одном&nbsp;ателье</em>.</h2>
+      <p>Мы&nbsp;не&nbsp;работаем с&nbsp;фабриками. Все&nbsp;образцы, вся&nbsp;серия — в&nbsp;небольшой мастерской в&nbsp;Тбилиси. Девять рук, один&nbsp;закройщик, одна&nbsp;линия.</p>
+      <p>Пальто шьётся 21 день. Рубашка — четыре. Мы&nbsp;считаем это нормальным темпом, в&nbsp;котором у&nbsp;вещи появляется <em>собственная память</em>.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat__num display" data-count="47">00</span>
+      <span class="stat__cap mono">образов в&nbsp;сезоне</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num display" data-count="9">0</span>
+      <span class="stat__cap mono">мастеров ателье</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num display" data-count="21">00</span>
+      <span class="stat__cap mono">день на&nbsp;одно пальто</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num display" data-count="100">000</span><span class="stat__unit display">%</span>
+      <span class="stat__cap mono">натуральные волокна</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 06 · CAMPAIGN / SWIPER ═══════════════════ -->
+<section class="campaign" id="campaign">
+  <div class="section-label mono section-label--light"><span>[ 05 / КАМПАНИЯ ]</span><span>FILM · DIR. L. ORLOVA</span></div>
+
+  <div class="campaign__head">
+    <h2 class="display campaign__h">Фильм <em>«Молчание»</em><br>— визуальный ключ сезона.</h2>
+  </div>
+
+  <div class="swiper campaignSwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=1400&q=80&auto=format&fit=crop" alt="campaign still 1" loading="lazy" />
+          <figcaption class="mono"><span>STILL 01</span><span>«дверной проём»</span></figcaption>
+        </figure>
+      </div>
+      <div class="swiper-slide">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1400&q=80&auto=format&fit=crop" alt="campaign still 2" loading="lazy" />
+          <figcaption class="mono"><span>STILL 02</span><span>«коридор»</span></figcaption>
+        </figure>
+      </div>
+      <div class="swiper-slide">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=1400&q=80&auto=format&fit=crop" alt="campaign still 3" loading="lazy" />
+          <figcaption class="mono"><span>STILL 03</span><span>«у&nbsp;окна»</span></figcaption>
+        </figure>
+      </div>
+      <div class="swiper-slide">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=1400&q=80&auto=format&fit=crop" alt="campaign still 4" loading="lazy" />
+          <figcaption class="mono"><span>STILL 04</span><span>«шаг»</span></figcaption>
+        </figure>
+      </div>
+      <div class="swiper-slide">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?w=1400&q=80&auto=format&fit=crop" alt="campaign still 5" loading="lazy" />
+          <figcaption class="mono"><span>STILL 05</span><span>«портрет»</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="campaign__nav">
+      <button class="swiper-button-prev sw-btn" aria-label="prev">←</button>
+      <button class="swiper-button-next sw-btn" aria-label="next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 07 · PILLARS ═══════════════════ -->
+<section class="pillars" id="pillars">
+  <div class="section-label mono"><span>[ 06 / ПРИНЦИПЫ ]</span><span>THREE PILLARS</span></div>
+
+  <div class="pillars__grid">
+    <article class="pillar" data-cursor="форма">
+      <div class="pillar__num mono">I</div>
+      <h3 class="pillar__name display">Форма<br><em>— Form.</em></h3>
+      <p class="pillar__text">Ничего лишнего. Силуэт как высказывание. Чёрное не&nbsp;цвет, а&nbsp;отказ от&nbsp;переговоров.</p>
+    </article>
+    <article class="pillar" data-cursor="материя">
+      <div class="pillar__num mono">II</div>
+      <h3 class="pillar__name display">Материя<br><em>— Matter.</em></h3>
+      <p class="pillar__text">Только шерсть, лён, хлопок, кашемир. Без&nbsp;синтетики. Без&nbsp;компромиссов в&nbsp;составе.</p>
+    </article>
+    <article class="pillar" data-cursor="время">
+      <div class="pillar__num mono">III</div>
+      <h3 class="pillar__name display">Время<br><em>— Time.</em></h3>
+      <p class="pillar__text">Ограниченный тираж. То, что прослужит десять лет и&nbsp;сохранит память кроя.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════ 08 · PRESS ═══════════════════ -->
+<section class="press" id="press">
+  <div class="section-label mono section-label--light"><span>[ 07 / ПРЕССА ]</span><span>SELECTED QUOTES</span></div>
+
+  <div class="press__row marquee">
+    <div class="marquee__track marquee__track--slow">
+      <span class="quote"><em>«Тихая революция русской моды.»</em></span><span class="src mono">— VOGUE RUSSIA</span>
+      <span class="dot">◆</span>
+      <span class="quote"><em>«The new voice of Eastern minimalism.»</em></span><span class="src mono">— DAZED</span>
+      <span class="dot">◆</span>
+      <span class="quote"><em>«Одежда как архитектура.»</em></span><span class="src mono">— ИСКУССТВО КИНО</span>
+      <span class="dot">◆</span>
+      <span class="quote"><em>«A monkish restraint.»</em></span><span class="src mono">— SSENSE EDITORIAL</span>
+      <span class="dot">◆</span>
+      <span class="quote"><em>«Пальто, в&nbsp;которых хочется молчать.»</em></span><span class="src mono">— БЛЮПРИНТ</span>
+      <span class="dot">◆</span>
+
+      <span class="quote"><em>«Тихая революция русской моды.»</em></span><span class="src mono">— VOGUE RUSSIA</span>
+      <span class="dot">◆</span>
+      <span class="quote"><em>«The new voice of Eastern minimalism.»</em></span><span class="src mono">— DAZED</span>
+      <span class="dot">◆</span>
+      <span class="quote"><em>«Одежда как архитектура.»</em></span><span class="src mono">— ИСКУССТВО КИНО</span>
+      <span class="dot">◆</span>
+      <span class="quote"><em>«A monkish restraint.»</em></span><span class="src mono">— SSENSE EDITORIAL</span>
+      <span class="dot">◆</span>
+      <span class="quote"><em>«Пальто, в&nbsp;которых хочется молчать.»</em></span><span class="src mono">— БЛЮПРИНТ</span>
+      <span class="dot">◆</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 09 · TELEGRAM / JOIN ═══════════════════ -->
+<section class="telegram" id="telegram">
+  <div class="section-label mono"><span>[ 08 / СООБЩЕСТВО ]</span><span>TELEGRAM · NEWSLETTER</span></div>
+
+  <div class="tg__inner">
+    <div class="tg__text">
+      <h2 class="display tg__h">Раньше&nbsp;всех<br>— <em>в&nbsp;Telegram.</em></h2>
+      <p class="tg__lead">
+        Дропы за&nbsp;48 часов до&nbsp;публикации. Закрытые превью. Ранний доступ к&nbsp;записи на&nbsp;ателье. Иногда — тишина.
+      </p>
+
+      <a href="https://t.me/mork_atelier" target="_blank" rel="noopener" class="btn btn--tg" data-cursor="открыть">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M22 4 2.5 11.5c-1 .5-.9 1 0 1.3l5 1.5 1.8 5.6c.3.8.5 1 1 1s.7-.3 1.1-.7l2.5-2.4 5 3.6c.9.5 1.5.3 1.7-.9L22.5 5.2c.3-1.4-.4-2-1.5-1.2Z" fill="currentColor"/>
+          <path d="m9 15 7-6-10 5 3 1Z" fill="#0E0D0B" opacity=".3"/>
+        </svg>
+        <span>@mork_atelier</span>
+        <span class="btn__icon">↗</span>
+      </a>
+
+      <form class="tg__form" id="tgForm" novalidate>
+        <label class="tg__form-l mono" for="tgEmail">— или оставьте e-mail, пришлём один раз в&nbsp;сезон:</label>
+        <div class="tg__form-row">
+          <input id="tgEmail" type="email" placeholder="ваш e-mail" autocomplete="email" required />
+          <button type="submit" class="btn btn--primary" data-cursor="→">
+            <span>Подписаться</span><span class="btn__icon">↗</span>
+          </button>
+        </div>
+        <div class="tg__form-msg mono" id="tgFormMsg"></div>
+      </form>
+    </div>
+
+    <!-- Fake Telegram preview -->
+    <aside class="tg__preview" aria-hidden="true">
+      <div class="tg__card">
+        <div class="tg__card-head">
+          <div class="tg__avatar">M</div>
+          <div>
+            <div class="tg__title">MØRK · ATELIER</div>
+            <div class="tg__sub mono">@mork_atelier · 12 487 подписчиков</div>
+          </div>
+          <span class="tg__dot"></span>
+        </div>
+        <div class="tg__msg">
+          <div class="tg__bubble">
+            <span class="mono tg__time">сегодня · 14:02</span>
+            <p>AW26 — Раздел&nbsp;I уходит в&nbsp;ателье. Семь образов, 47 единиц. Pre-order для канала откроем завтра в&nbsp;10:00 MSK.</p>
+            <div class="tg__media"></div>
+          </div>
+          <div class="tg__bubble tg__bubble--small">
+            <span class="mono tg__time">вчера · 21:10</span>
+            <p>Новое эссе — «О&nbsp;форме и&nbsp;тишине». Читать ↗</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ═══════════════════ 10 · FOOTER ═══════════════════ -->
+<footer class="foot" id="foot">
+  <div class="foot__grid">
+    <div class="foot__col">
+      <div class="section-label mono section-label--light"><span>[ 09 / КОНТАКТ ]</span></div>
+      <a href="mailto:atelier@mork.studio" class="foot__link display">atelier@mork.studio</a>
+      <p class="mono foot__addr">
+        Тбилиси · ул. Геронтия Кикодзе, 12<br>
+        Москва · шоурум по&nbsp;записи
+      </p>
+    </div>
+    <div class="foot__col">
+      <div class="section-label mono section-label--light"><span>[ — / НАВИГАЦИЯ ]</span></div>
+      <ul class="foot__nav">
+        <li><a href="#manifesto">Манифест</a></li>
+        <li><a href="#collection">Коллекция</a></li>
+        <li><a href="#lookbook">Лукбук</a></li>
+        <li><a href="#process">Процесс</a></li>
+        <li><a href="#telegram">Telegram</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <div class="section-label mono section-label--light"><span>[ — / СОЦ. СЕТИ ]</span></div>
+      <ul class="foot__nav">
+        <li><a href="https://t.me/mork_atelier" target="_blank" rel="noopener" data-cursor="→">Telegram ↗</a></li>
+        <li><a href="#" data-cursor="→">Instagram* ↗</a></li>
+        <li><a href="#" data-cursor="→">Pinterest ↗</a></li>
+        <li><a href="#" data-cursor="→">Vimeo ↗</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot__mark" aria-hidden="true">
+    <span>M</span><span>Ø</span><span>R</span><span>K</span>
+  </div>
+
+  <div class="foot__base mono">
+    <span>© MØRK 2026. Все права защищены.</span>
+    <span>*Meta Platforms признана экстремистской организацией и&nbsp;запрещена в&nbsp;РФ.</span>
+    <span>Site v.1.0 · Built with care.</span>
+  </div>
+</footer>
+
+</main>
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
